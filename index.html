@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מהירח לכדור הארץ ובחזרה | משימה 2 אתגר 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f5fb; --card:#ffffff; --ink:#1c1b2e; --muted:#55546b; --line:#dcdaea;
+    --primary:#4b2bb3; --primary-soft:#ece7fb; --accent:#b4235f; --ok:#1d7a4c; --ok-soft:#e3f4ea;
+    --warn-soft:#fff4dc; --warn-ink:#6b4a00; --focus:#ff9f1c;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#14131f; --card:#1f1e2e; --ink:#f1f0f8; --muted:#b9b7cf; --line:#3a3852;
+      --primary:#b6a5ff; --primary-soft:#2c2650; --accent:#ff8fb8; --ok:#7fd8a6; --ok-soft:#173326;
+      --warn-soft:#3a2f12; --warn-ink:#ffdd8a; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Heebo,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.6}
+  header{background:linear-gradient(120deg,#2a1670,#5b2bc4 60%,#b4235f);color:#fff;padding:22px 16px 26px}
+  header .wrap{max-width:820px;margin:0 auto}
+  header small{opacity:.9;font-size:15px}
+  header h1{margin:4px 0 6px;font-size:28px;line-height:1.25;font-weight:800}
+  header p{margin:0;max-width:60ch;font-size:16px}
+  main{max-width:820px;margin:-14px auto 40px;padding:0 14px}
+  .progress{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .progress .label{font-weight:700}
+  .dots{display:flex;gap:6px;flex-wrap:wrap}
+  .dot{min-width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-weight:700;font-size:15px;color:var(--muted);background:var(--card)}
+  button.dot{padding:0;min-height:34px;font-size:15px;cursor:pointer}
+  .dot.todo{border-style:dashed}
+  .dot.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+  .dot.now{background:var(--primary);border-color:var(--primary);color:#fff}
+  @media (prefers-color-scheme: dark){.dot.now{color:#14131f}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 18px;margin-top:14px}
+  h2{margin:0 0 4px;font-size:23px;line-height:1.3}
+  .goal{color:var(--muted);margin:0 0 16px}
+  label.q{display:block;font-weight:700;margin:18px 0 6px}
+  .hint{font-size:15px;color:var(--muted);margin:-2px 0 6px}
+  input[type=text],input[type=url],textarea{width:100%;font:inherit;font-size:17px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+  textarea{min-height:110px;resize:vertical}
+  input:focus,textarea:focus,button:focus-visible,a:focus-visible,.opt:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+  .opt{position:relative;border:2px solid var(--line);border-radius:12px;padding:12px 12px 12px 12px;cursor:pointer;background:var(--card);min-height:44px}
+  .opt input{position:absolute;opacity:0;width:1px;height:1px}
+  .opt .t{font-weight:700;display:flex;gap:8px;align-items:center}
+  .opt .d{font-size:15px;color:var(--muted);margin-top:4px}
+  .opt.sel{border-color:var(--primary);background:var(--primary-soft)}
+  .opt.sel .t::after{content:"✓ נבחר";margin-inline-start:auto;font-size:13px;color:var(--primary)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:2px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;background:var(--card)}
+  .chip input{width:18px;height:18px;accent-color:var(--primary)}
+  .chip.sel{border-color:var(--primary);background:var(--primary-soft)}
+  details.guide{background:var(--primary-soft);border-radius:12px;padding:10px 14px;margin:14px 0}
+  details.guide summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
+  details.guide ul{margin:8px 0 2px;padding-inline-start:20px}
+  .tip{background:var(--warn-soft);color:var(--warn-ink);border-radius:12px;padding:10px 14px;margin:12px 0;font-size:16px}
+  .search{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .search a{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--primary);color:var(--primary);text-decoration:none;font-weight:500;font-size:15px}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+  button{font:inherit;font-weight:700;font-size:17px;border-radius:12px;padding:11px 20px;min-height:46px;cursor:pointer;border:2px solid var(--primary)}
+  .btn-main{background:var(--primary);color:#fff}
+  @media (prefers-color-scheme: dark){.btn-main{color:#14131f}}
+  .btn-sec{background:transparent;color:var(--primary)}
+  .msg{margin-top:12px;font-weight:500;color:var(--accent)}
+  .msg:empty{display:none}
+  .src-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+  @media (max-width:560px){.src-row{grid-template-columns:1fr}}
+  table.sum{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px}
+  table.sum th,table.sum td{border:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:right}
+  table.sum th{background:var(--primary-soft);width:34%}
+  .saved{font-size:14px;color:var(--muted);margin-inline-start:auto}
+  .done-box{background:var(--ok-soft);border:2px solid var(--ok);border-radius:14px;padding:16px;margin-top:14px}
+  .count{font-size:14px;color:var(--muted);text-align:left;margin-top:2px}
+  .hidden{display:none}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <small>אולימפיאדת החלל · משימה 2 · אתגר 1 · פעילות 1</small>
+    <h1>מהירח לכדור הארץ ובחזרה</h1>
+    <p>אתם צוות של חוקרים, רופאים ומהנדסים. תבחרו סכנה אחת על הירח, תמצאו בעיה דומה בכדור הארץ, ותבדקו איך הפתרון שקיים כאן יכול לעזור שם.</p>
+  </div>
+</header>
+
+<main>
+  <div class="progress" aria-live="polite">
+    <span class="label" id="stepLabel">שלב 1 מתוך 7</span>
+    <div class="dots" id="dots"></div>
+    <span class="saved" id="savedNote">העבודה נשמרת אוטומטית במכשיר הזה</span>
+  </div>
+
+  <!-- STEP 1 -->
+  <section class="card step" data-step="1" aria-labelledby="h1s">
+    <h2 id="h1s">מי אתם?</h2>
+    <p class="goal">לפני שיוצאים למשימה, נרשום מי עובד על הרעיון הזה.</p>
+    <label class="q" for="members">השמות שלכם</label>
+    <p class="hint">עובדים לבד? כתבו את השם שלכם. בזוג או בשלישייה? כתבו את כל השמות, עם פסיק ביניהם.</p>
+    <input type="text" id="members" data-field="members" autocomplete="off" placeholder="נועה, איתי, מאיה">
+    <div class="tip"><strong>איך זה עובד?</strong> יש 6 שלבים קצרים. בכל שלב יש שאלות מכוונות וקישורים לחיפוש. אפשר לדלג קדימה ולחזור אחר כך, ומה שכתבתם יישמר במחשב הזה. רק לפני ההגשה נבדוק שהכול מלא.</div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="card step hidden" data-step="2" aria-labelledby="h2s">
+    <h2 id="h2s">בחרו מצב קיצון על הירח</h2>
+    <p class="goal">איזו סכנה על הירח הכי מסקרנת אתכם? בחרו אחת.</p>
+    <div class="grid" id="conditions" role="radiogroup" aria-label="מצבי קיצון"></div>
+    <div id="ownBox" class="hidden">
+      <label class="q" for="ownCondition">איזה מצב קיצון בחרתם?</label>
+      <input type="text" id="ownCondition" data-field="ownCondition" autocomplete="off">
+    </div>
+    <label class="q" for="danger">למה זה מסוכן לאסטרונאוט? מה קורה לגוף?</label>
+    <p class="hint">כתבו במילים שלכם, לא העתקה. 2–3 משפטים.</p>
+    <textarea id="danger" data-field="danger" data-min="40"></textarea>
+    <div class="count" data-count="danger"></div>
+    <details class="guide">
+      <summary>🧭 שאלות שיעזרו לכם לחשוב</summary>
+      <ul>
+        <li>מה שונה על הירח לעומת כדור הארץ, ולמה?</li>
+        <li>איזה איבר או מערכת בגוף נפגעים?</li>
+        <li>זה קורה מהר (דקות) או לאט (שבועות)?</li>
+        <li>מה למדתם על זה במשימה 1?</li>
+      </ul>
+    </details>
+    <div id="searchDanger"></div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="card step hidden" data-step="3" aria-labelledby="h3s">
+    <h2 id="h3s">חפשו בעיה דומה בכדור הארץ</h2>
+    <p class="goal">גם בכדור הארץ יש מקומות ואנשים שמתמודדים עם משהו דומה. מצאו אותם.</p>
+    <label class="q" for="earthProblem">מה הבעיה הדומה בכדור הארץ?</label>
+    <textarea id="earthProblem" data-field="earthProblem" data-min="30"></textarea>
+    <div class="count" data-count="earthProblem"></div>
+    <label class="q" for="earthWho">איפה ולמי זה קורה?</label>
+    <p class="hint">למשל: מטפסי הרים, צוללנים, חולים בבית חולים, חוקרים באנטארקטיקה.</p>
+    <input type="text" id="earthWho" data-field="earthWho" autocomplete="off">
+    <details class="guide">
+      <summary>🧭 שאלות שיעזרו לכם לחשוב</summary>
+      <ul>
+        <li>איפה בכדור הארץ קר מאוד, חם מאוד, אין מספיק אוויר, או רחוק מבית חולים?</li>
+        <li>אילו מקצועות עובדים בתנאים קשים: טייסים, כורים, צוללנים, כבאים?</li>
+        <li>מה דומה בין הבעיה בירח לבעיה שמצאתם? ומה שונה?</li>
+      </ul>
+    </details>
+    <details class="guide" id="earthHintBox">
+      <summary>💡 צריכים רמז?</summary>
+      <p id="earthHint" style="margin:8px 0 0"></p>
+    </details>
+    <div id="searchEarth"></div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="card step hidden" data-step="4" aria-labelledby="h4s">
+    <h2 id="h4s">מצאו פתרון קיים</h2>
+    <p class="goal">איזה מכשיר, ציוד או טיפול כבר עוזר לאנשים עם הבעיה הזו בכדור הארץ?</p>
+    <label class="q" for="solution">שם הפתרון או המכשיר</label>
+    <input type="text" id="solution" data-field="solution" autocomplete="off" placeholder="למשל: שק חילוץ מחומם">
+    <label class="q" for="solutionHow">איך הוא עובד? מה הוא עושה לגוף?</label>
+    <textarea id="solutionHow" data-field="solutionHow" data-min="50"></textarea>
+    <div class="count" data-count="solutionHow"></div>
+    <details class="guide">
+      <summary>🧭 שאלות שיעזרו לכם לחשוב</summary>
+      <ul>
+        <li>מי משתמש בו? רופא, חובש, או החולה בעצמו?</li>
+        <li>ממה הוא עשוי? מה החלקים העיקריים שלו?</li>
+        <li>הוא צריך חשמל? מים? אוויר? כמה הוא שוקל?</li>
+        <li>איזו בעיה בדיוק הוא פותר, ואיך?</li>
+      </ul>
+    </details>
+    <div class="tip">חפשו תמונה של המכשיר. כשרואים אותו, קל יותר להבין איך הוא עובד.</div>
+    <div id="searchSolution"></div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="card step hidden" data-step="5" aria-labelledby="h5s">
+    <h2 id="h5s">התאימו את הפתרון לירח</h2>
+    <p class="goal">אם ניקח את המכשיר הזה לירח, הוא יעבוד? מה צריך לשנות?</p>
+    <label class="q" id="lblMoon">אילו תנאים על הירח יקשו על המכשיר? בחרו לפחות 2.</label>
+    <div class="chips" id="moonChips" role="group" aria-labelledby="lblMoon"></div>
+    <label class="q" for="adaptation">מה תשנו במכשיר כדי שיעבוד על הירח?</label>
+    <p class="hint">הסבירו מה משנים ולמה. אפשר להציע כמה רעיונות.</p>
+    <textarea id="adaptation" data-field="adaptation" data-min="50"></textarea>
+    <div class="count" data-count="adaptation"></div>
+    <details class="guide">
+      <summary>🧭 שאלות שיעזרו לכם לחשוב</summary>
+      <ul>
+        <li>בכבידה חלשה, נוזלים ואנשים מתנהגים אחרת. זה משנה למכשיר?</li>
+        <li>אבק ירחי חד ונדבק לכל דבר. איפה הוא יכול להיתקע?</li>
+        <li>כל קילוגרם שנשלח לירח עולה הון. אפשר להקטין או להקל את המכשיר?</li>
+        <li>אין רופא קרוב. האסטרונאוט יוכל להפעיל אותו לבד?</li>
+        <li>מאיפה המכשיר יקבל חשמל?</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="card step hidden" data-step="6" aria-labelledby="h6s">
+    <h2 id="h6s">מקורות המידע שלכם</h2>
+    <p class="goal">רשמו לפחות 2 מקורות שבהם השתמשתם. מקור טוב הוא חלק מהציון.</p>
+    <div id="sources"></div>
+    <label class="q" id="lblCheck">בדקתם שהמקורות אמינים?</label>
+    <div class="chips" id="checkChips" role="group" aria-labelledby="lblCheck"></div>
+    <details class="guide" open>
+      <summary>📚 איפה כדאי לחפש?</summary>
+      <ul>
+        <li><a href="https://davidson.weizmann.ac.il/" target="_blank" rel="noopener">מכון דוידסון לחינוך מדעי</a>: כתבות מדע בעברית</li>
+        <li><a href="https://he.wikipedia.org/" target="_blank" rel="noopener">ויקיפדיה בעברית</a>: נקודת התחלה טובה, ובסוף כל ערך יש מקורות נוספים</li>
+        <li><a href="https://spaceplace.nasa.gov/" target="_blank" rel="noopener">NASA Space Place</a>: אתר נאס"א לילדים (באנגלית, אפשר לתרגם)</li>
+        <li><a href="https://www.esa.int/kids/en/home" target="_blank" rel="noopener">ESA Kids</a>: סוכנות החלל האירופית לילדים</li>
+        <li id="olympiadLi" class="hidden"><a id="olympiadLink" href="#" target="_blank" rel="noopener">מאגר המקורות של האולימפיאדה</a></li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="card step hidden" data-step="7" aria-labelledby="h7s">
+    <h2 id="h7s">בדקו והגישו</h2>
+    <p class="goal">זו הטבלה שלכם. קראו אותה פעם אחת. משהו חסר? חזרו ותקנו.</p>
+    <div id="missingBox" class="tip hidden" role="status">
+      <strong>לפני ההגשה, חסרים עוד כמה דברים:</strong>
+      <ul id="missingList" style="margin:8px 0 0;padding-inline-start:20px"></ul>
+    </div>
+    <table class="sum" id="summary"></table>
+    <div class="tip">ביום חמישי נבחר יחד את הרעיון עם הכי הרבה "בשר": הסבר ברור, פתרון אמיתי, והתאמה חכמה לירח.</div>
+    <div id="doneBox" class="done-box hidden" role="status">
+      <strong>🚀 הוגש בהצלחה!</strong> כל הכבוד, צוות. נתראה ביום חמישי.
+    </div>
+  </section>
+
+  <div class="nav">
+    <button class="btn-sec" id="backBtn" type="button">→ הקודם</button>
+    <button class="btn-main" id="nextBtn" type="button">הבא ←</button>
+  </div>
+  <p class="msg" id="msg" role="alert"></p>
+</main>
+
+<script>
+/* ===== הגדרות למורה ===== */
+const CONFIG = {
+  // הדביקו כאן את כתובת ה-Web App של Google Apps Script (מסתיימת ב-/exec)
+  SUBMIT_URL: "",
+  // קישור למאגר המקורות של האולימפיאדה (השאירו ריק כדי להסתיר)
+  OLYMPIAD_SOURCES: ""
+};
+
+/* ===== מצבי קיצון ===== */
+const CONDITIONS = [
+  {id:"radiation", icon:"☢️", t:"קרינה", d:"על הירח אין אטמוספרה שמגינה מקרינה מהשמש ומהחלל.",
+   earth:"מי בכדור הארץ חשוף לקרינה בעבודה? חשבו על בתי חולים (צילומי רנטגן), צוותי טיסה, ותחנות כוח.",
+   q1:["קרינה בחלל השפעה על גוף האדם","space radiation astronauts health"],
+   q2:["הגנה מקרינה בבית חולים","מיגון קרינה עובדים"],
+   q3:["סינר עופרת איך עובד","radiation protection equipment"]},
+  {id:"gravity", icon:"🪶", t:"כבידה חלשה", d:"על הירח הכבידה היא שישית מכדור הארץ. שרירים ועצמות נחלשים.",
+   earth:"מי בכדור הארץ כמעט לא משתמש בשרירים ובעצמות לאורך זמן? חשבו על חולים מרותקים למיטה ועל שיקום אחרי פציעה.",
+   q1:["כבידה נמוכה השפעה על עצמות ושרירים","low gravity effects on human body"],
+   q2:["ניוון שרירים שכיבה ממושכת","אובדן מסת עצם"],
+   q3:["מכשירי שיקום פיזיותרפיה","resistance exercise device astronauts"]},
+  {id:"dust", icon:"🌫️", t:"אבק ירחי", d:"האבק על הירח חד כמו זכוכית, נדבק לכל דבר ומזיק לריאות ולעיניים.",
+   earth:"איפה בכדור הארץ אנשים נושמים אבק מזיק? חשבו על מכרות, אתרי בנייה וסופות חול.",
+   q1:["אבק ירחי סכנה לאסטרונאוטים","lunar dust health hazard"],
+   q2:["אבק במכרות פגיעה בריאות","סופות חול השפעה על הבריאות"],
+   q3:["מסכת נשימה סינון אבק","שטיפת עיניים חירום"]},
+  {id:"temp", icon:"🌡️", t:"טמפרטורות קיצוניות", d:"ביום על הירח חם מאוד (מעל 100°) ובלילה קר מאוד (מתחת ל-150°-).",
+   earth:"איפה בכדור הארץ אנשים נפגעים מקור או מחום קיצוני? חשבו על מטפסי הרים, אנטארקטיקה ומדבריות.",
+   q1:["טמפרטורה על הירח יום ולילה","moon temperature day night"],
+   q2:["היפותרמיה טיפוס הרים","מכת חום מדבר"],
+   q3:["שק חילוץ מחומם","rescue warming blanket how it works"]},
+  {id:"air", icon:"🫁", t:"אין אוויר", d:"על הירח אין חמצן לנשימה ואין לחץ אוויר.",
+   earth:"מי בכדור הארץ נמצא במקום שאין בו מספיק חמצן? חשבו על הרים גבוהים, צלילה, טייסים, וחולים שצריכים עזרה בנשימה.",
+   q1:["ואקום השפעה על גוף האדם","no oxygen on the moon astronauts"],
+   q2:["מחלת גבהים חוסר חמצן","מחסור בחמצן צלילה"],
+   q3:["מרכז חמצן איך עובד","oxygen concentrator how it works"]},
+  {id:"far", icon:"🏥", t:"רחוק מבית חולים", d:"הירח רחוק 3 ימי טיסה מכדור הארץ. אין רופא, אין אמבולנס.",
+   earth:"מי בכדור הארץ נמצא רחוק מאוד מרופא? חשבו על ספינות בים, תחנות מחקר באנטארקטיקה וכפרים מרוחקים.",
+   q1:["חירום רפואי בחלל","medical emergency on the moon"],
+   q2:["רפואה באזורים מרוחקים","רופא בספינה"],
+   q3:["רפואה מרחוק טלמדיצינה","רחפן משלוח ציוד רפואי"]},
+  {id:"own", icon:"✏️", t:"רעיון משלנו", d:"יש לכם מצב קיצון אחר מהמשימה הקודמת? כתבו אותו.",
+   earth:"חשבו: איפה בכדור הארץ יש תנאים שהכי דומים למה שבחרתם?",
+   q1:[], q2:[], q3:[]}
+];
+const MOON_ISSUES = ["כבידה חלשה","אבק ירחי","טמפרטורות קיצוניות","אין אוויר","קרינה","משקל ונפח בשיגור","מקור חשמל","אין רופא קרוב"];
+const CHECKS = ["יש כותב או גוף מוכר","המידע עדכני","מצאנו את אותו מידע ביותר ממקור אחד","האתר לא מוכר משהו"];
+
+/* ===== מצב ושמירה ===== */
+const KEY = "moonMedA1_v1";
+const TOTAL = 7;
+let state = {step:1, condition:"", moon:[], checks:[], sources:[{n:"",u:""},{n:"",u:""},{n:"",u:""}], submitted:false};
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) state = Object.assign(state, s); } catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
+
+/* שדות טקסט */
+$$("[data-field]").forEach(el=>{
+  const f = el.dataset.field;
+  if (state[f]) el.value = state[f];
+  el.addEventListener("input", ()=>{ state[f]=el.value; save(); updateCount(f); });
+  updateCount(f);
+});
+function updateCount(f){
+  const box = $(`[data-count="${f}"]`); if(!box) return;
+  const el = $(`[data-field="${f}"]`); const min = +el.dataset.min||0; const n = el.value.trim().length;
+  box.textContent = n>=min ? "✓ מצוין, יש פה תוכן" : `עוד קצת... (${n} מתוך לפחות ${min} תווים)`;
+}
+
+/* מצבי קיצון */
+const condBox = $("#conditions");
+CONDITIONS.forEach(c=>{
+  const lab = document.createElement("label"); lab.className="opt";
+  const inp = document.createElement("input"); inp.type="radio"; inp.name="cond"; inp.value=c.id;
+  const t = document.createElement("div"); t.className="t"; t.textContent = c.icon+" "+c.t;
+  const d = document.createElement("div"); d.className="d"; d.textContent = c.d;
+  lab.append(inp,t,d); condBox.append(lab);
+  inp.checked = state.condition===c.id;
+  inp.addEventListener("change", ()=>{ state.condition=c.id; save(); renderCond(); });
+});
+function renderCond(){
+  $$(".opt",condBox).forEach(l=>l.classList.toggle("sel", $("input",l).checked));
+  $("#ownBox").classList.toggle("hidden", state.condition!=="own");
+  const c = CONDITIONS.find(x=>x.id===state.condition);
+  $("#earthHint").textContent = c ? c.earth : "בחרו קודם מצב קיצון בשלב 2.";
+  renderSearch("#searchDanger", c?c.q1:[], "חפשו על הסכנה:");
+  renderSearch("#searchEarth", c?c.q2:[], "חפשו בעיות דומות:");
+  renderSearch("#searchSolution", c?c.q3:[], "חפשו פתרונות:");
+}
+function renderSearch(sel, qs, title){
+  const box = $(sel); box.textContent="";
+  if(!qs.length) return;
+  const p = document.createElement("p"); p.className="hint"; p.style.marginTop="12px"; p.textContent="🔎 "+title; box.append(p);
+  const row = document.createElement("div"); row.className="search";
+  qs.forEach(q=>{ const a=document.createElement("a"); a.href="https://www.google.com/search?q="+encodeURIComponent(q);
+    a.target="_blank"; a.rel="noopener"; a.textContent=q; row.append(a); });
+  box.append(row);
+}
+
+/* צ'יפים */
+function chips(boxSel, items, key){
+  const box=$(boxSel);
+  items.forEach(it=>{
+    const lab=document.createElement("label"); lab.className="chip";
+    const inp=document.createElement("input"); inp.type="checkbox"; inp.checked=state[key].includes(it);
+    const sp=document.createElement("span"); sp.textContent=it;
+    lab.append(inp,sp); box.append(lab); lab.classList.toggle("sel",inp.checked);
+    inp.addEventListener("change",()=>{
+      state[key]=inp.checked?[...state[key],it]:state[key].filter(x=>x!==it);
+      lab.classList.toggle("sel",inp.checked); save();
+    });
+  });
+}
+chips("#moonChips", MOON_ISSUES, "moon");
+chips("#checkChips", CHECKS, "checks");
+
+/* מקורות */
+const srcBox=$("#sources");
+state.sources.forEach((s,i)=>{
+  const row=document.createElement("div"); row.className="src-row";
+  const n=document.createElement("input"); n.type="text"; n.placeholder=`מקור ${i+1}: שם האתר או הכתבה`; n.value=s.n; n.setAttribute("aria-label",`שם מקור ${i+1}`);
+  const u=document.createElement("input"); u.type="url"; u.dir="ltr"; u.placeholder="https://..."; u.value=s.u; u.setAttribute("aria-label",`קישור למקור ${i+1}`);
+  n.addEventListener("input",()=>{state.sources[i].n=n.value;save();});
+  u.addEventListener("input",()=>{state.sources[i].u=u.value;save();});
+  row.append(n,u); srcBox.append(row);
+});
+if (CONFIG.OLYMPIAD_SOURCES){ $("#olympiadLink").href=CONFIG.OLYMPIAD_SOURCES; $("#olympiadLi").classList.remove("hidden"); }
+
+/* ניווט */
+const dots=$("#dots");
+for(let i=1;i<=TOTAL;i++){ const d=document.createElement("button"); d.type="button"; d.className="dot"; d.textContent=i;
+  d.setAttribute("aria-label","מעבר לשלב "+i); d.addEventListener("click",()=>{state.step=i;save();show();}); dots.append(d); }
+const msg=$("#msg");
+function condName(){ const c=CONDITIONS.find(x=>x.id===state.condition); if(!c) return ""; return c.id==="own"?(state.ownCondition||""):c.t; }
+function validSources(){ return state.sources.filter(s=>s.n.trim()&&s.u.trim()); }
+function need(f){ const el=$(`[data-field="${f}"]`); return (state[f]||"").trim().length >= (+el.dataset.min||2); }
+function check(step){
+  switch(step){
+    case 1: if(!need("members")) return "כתבו את השמות שלכם."; break;
+    case 2: if(!state.condition) return "בחרו מצב קיצון אחד.";
+            if(state.condition==="own"&&!need("ownCondition")) return "כתבו איזה מצב קיצון בחרתם.";
+            if(!need("danger")) return "כמעט! הסבירו עוד קצת למה זה מסוכן לגוף."; break;
+    case 3: if(!need("earthProblem")) return "כמעט! תארו את הבעיה הדומה בכדור הארץ.";
+            if(!need("earthWho")) return "כתבו איפה ולמי זה קורה."; break;
+    case 4: if(!need("solution")) return "כתבו את שם הפתרון או המכשיר.";
+            if(!need("solutionHow")) return "כמעט! הסבירו עוד קצת איך המכשיר עובד."; break;
+    case 5: if(state.moon.length<2) return "בחרו לפחות 2 תנאים על הירח.";
+            if(!need("adaptation")) return "כמעט! פרטו עוד קצת מה תשנו ולמה."; break;
+    case 6: if(validSources().length<2) return "רשמו לפחות 2 מקורות, עם שם וקישור."; break;
+  }
+  return "";
+}
+const STEP_NAMES=["","השמות שלכם","מצב קיצון","בעיה דומה בכדור הארץ","פתרון קיים","התאמה לירח","מקורות"];
+function missing(){ const out=[]; for(let s=1;s<TOTAL;s++){ const e=check(s); if(e) out.push([s,e]); } return out; }
+function renderMissing(){
+  const m=missing(), box=$("#missingBox"), ul=$("#missingList"); ul.textContent="";
+  box.classList.toggle("hidden", !m.length);
+  m.forEach(([s,e])=>{ const li=document.createElement("li"); li.style.marginBottom="6px";
+    const b=document.createElement("button"); b.type="button"; b.className="btn-sec"; b.style.cssText="padding:4px 12px;min-height:40px;font-size:15px;margin-inline-start:8px";
+    b.textContent="לשלב "+s; b.addEventListener("click",()=>{state.step=s;save();show();});
+    const sp=document.createElement("span"); sp.textContent=`${STEP_NAMES[s]}: ${e}`; li.append(sp,b); ul.append(li); });
+}
+function show(){
+  $$(".step").forEach(s=>s.classList.toggle("hidden", +s.dataset.step!==state.step));
+  $$(".dot",dots).forEach((d,i)=>{ const s=i+1; const ok = s<TOTAL ? !check(s) : state.submitted;
+    d.className="dot"+(s===state.step?" now":(ok?" done":" todo")); d.setAttribute("aria-current", s===state.step?"step":"false"); });
+  $("#stepLabel").textContent=`שלב ${state.step} מתוך ${TOTAL}`;
+  $("#backBtn").style.visibility = state.step===1?"hidden":"visible";
+  $("#nextBtn").textContent = state.step===TOTAL ? (state.submitted?"הגישו שוב (עדכון)":"🚀 הגישו") : "הבא ←";
+  if(state.step===TOTAL){ renderSummary(); renderMissing(); }
+  $("#doneBox").classList.toggle("hidden", !(state.step===TOTAL && state.submitted));
+  msg.textContent="";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderSummary(){
+  const rows=[["שמות",state.members],["מצב קיצון על הירח",condName()],["למה זה מסוכן",state.danger],
+    ["בעיה דומה בכדור הארץ",`${state.earthProblem||""} | ${state.earthWho||""}`],["פתרון קיים",state.solution],["איך הוא עובד",state.solutionHow],
+    ["תנאי ירח שמקשים",state.moon.join(", ")],["הצעה להתאמה לירח",state.adaptation],["מקורות",validSources().map(s=>s.n).join(" · ")]];
+  const t=$("#summary"); t.textContent="";
+  rows.forEach(([k,v])=>{ const tr=document.createElement("tr"); const th=document.createElement("th"); th.textContent=k; const td=document.createElement("td"); td.textContent=v||"—"; tr.append(th,td); t.append(tr); });
+}
+$("#backBtn").addEventListener("click",()=>{ if(state.step>1){state.step--;save();show();} });
+$("#nextBtn").addEventListener("click",async()=>{
+  if(state.step<TOTAL){ state.step++; save(); show(); return; }
+  if(missing().length){ renderMissing(); msg.textContent="כמעט שם! השלימו את מה שחסר ברשימה, ואז הגישו."; $("#missingBox").scrollIntoView({behavior:"smooth"}); return; }
+  if(!CONFIG.SUBMIT_URL){ msg.textContent="ההגשה עוד לא מחוברת. בקשו מהמורה."; return; }
+  const btn=$("#nextBtn"); btn.disabled=true; btn.textContent="שולחים...";
+  const payload={members:state.members,condition:condName(),danger:state.danger,earthProblem:state.earthProblem,
+    earthWho:state.earthWho,solution:state.solution,solutionHow:state.solutionHow,moon:state.moon.join(", "),adaptation:state.adaptation,
+    sources:validSources().map(s=>`${s.n} - ${s.u}`).join("\n"),checks:state.checks.join(", ")};
+  try{
+    await fetch(CONFIG.SUBMIT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+    state.submitted=true; save(); show();
+  }catch(e){ msg.textContent="משהו לא עבד בשליחה. בדקו את החיבור לאינטרנט ונסו שוב. העבודה שלכם שמורה."; }
+  btn.disabled=false;
+});
+
+renderCond(); show();
+</script>
+</body>
+</html>
